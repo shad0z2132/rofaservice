@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /administrare
+Sitemap: https://rofa-centru-tehnic-auto.heisenbergkinte.chatgpt.site/sitemap.xml

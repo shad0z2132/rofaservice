@@ -1,0 +1,91 @@
+.interior,.cover{padding-block:calc(var(--header) + clamp(6rem,9vw,10rem)) clamp(4rem,7vw,8rem)}
+.page-title{font-size:clamp(3rem,6.6vw,7.2rem);font-weight:860;line-height:.98;letter-spacing:-.043em;text-transform:uppercase;animation:slide-up .72s var(--ease)}
+.page-title em{display:inline-block;color:var(--violet);font-style:normal;transform:skewX(-9deg)}
+.cover,.story{position:relative;isolation:isolate;overflow:hidden;background:#09090d}
+.cover img{position:absolute;right:0;top:0;width:63%;height:100%;object-fit:cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 58%);animation:zoom-out 1.65s var(--ease)}
+.team img{width:100%;object-position:72% center}
+.cover .page-title,.story h2{max-width:9em}
+.cover .page-title em{display:block;width:fit-content}
+.lead,.chapter p:not(.kicker),.finder article p{margin:1.55rem 0 2rem;max-width:29rem;font-size:clamp(1.05rem,1.35vw,1.26rem);line-height:1.55;color:#d4d2dc;text-wrap:pretty}
+.visit .lead,.finder article p{color:#47434f}
+.story {padding-block:clamp(5rem,10vw,11rem);background:linear-gradient(90deg,#08080bdd 12%,#08080ba0 48%,transparent 80%),url(/media/echipa.webp) 70% center/cover}
+.story h2{max-width:12em;font-size:clamp(2.45rem,4.2vw,5rem);line-height:1.04}
+.deep{display:flex;width:fit-content;color:var(--violet-light);padding-block:.65rem;margin-top:1.2rem;font-weight:700;align-items:center;gap:.45rem}
+.deep:hover{text-decoration:underline;text-underline-offset:.3rem}
+.visit .deep{color:var(--violet-dark)}
+.tracks{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem}
+.tracks article{border-top:1px solid #44434d;padding:2rem 2rem 0 0}
+.tracks h3,.point h3{font-size:1.45rem}
+.tracks p,.point p{margin-top:.75rem;color:#c7c6ce}
+.chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:2.7rem;border-top:1px solid var(--hairline);background:#101015;position:relative}
+.chapter img{width:100%;aspect-ratio:1.45;object-fit:cover}
+.chapter>div{padding-right:7%}
+.chapter h2{font-size:clamp(2rem,4vw,4.5rem)}
+.catalogue{background:#101015}
+.choices{margin-top:2rem}
+.choices button{display:flex;justify-content:space-between;text-align:left;align-items:center;gap:1rem;border-bottom:1px solid #cbcbd2;width:100%;padding:1rem 0;font-weight:650}
+.choices button[aria-pressed=true],.choices button:hover,.point b{color:var(--violet-dark)}
+.choices button[aria-pressed=true] svg{transform:rotate(-45deg)}
+.finder article{padding:clamp(1.5rem,4vw,5rem);background:white;animation:slide-up .45s var(--ease)}
+.finder h3{font-size:clamp(1.8rem,3vw,3rem)}
+.point{display:flex;gap:1.4rem;padding:1.6rem 0;border-top:1px solid #cbcbd2}
+.point b{font-weight:800}
+.point p{color:#46424e}
+.point+.faq{margin-top:0}
+.related{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:4rem}
+.related a{font-size:clamp(1.25rem,2.4vw,2.6rem);font-weight:700;display:flex;align-items:center;gap:.75rem}
+.related a:hover{color:var(--violet-light)}
+.sign{width:100%;height:clamp(25rem,41vw,43rem);object-fit:cover;animation:slide-up .8s var(--ease)}
+.contact .contact-info+.button{margin-top:2rem}
+.tip{animation:slide-up .55s var(--ease)}
+.tip img{width:100%;max-height:14rem;object-fit:cover;margin-bottom:1rem}
+.tip p{color:#d4d2dc}
+@keyframes zoom-out{from{transform:scale(1.13)}}
+@supports(animation-timeline:view()){
+  .tracks article,.chapter img,.story h2,.point{animation:slide-up linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+}
+@media(max-height:740px),(max-width:950px){.chapter{position:relative;top:auto}}
+@media(max-width:850px){
+  .tracks{grid-template-columns:1fr 1fr;row-gap:2rem}
+  .chapter,.contact .visit-grid,.visit .visit-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+  .chapter>div{padding:0 1.35rem}
+  .chapter img{aspect-ratio:2}
+  .cover img{width:100%;opacity:.58}
+  .sign{height:auto;aspect-ratio:1.3}
+  .booking .tip{display:none}
+}
+@media(max-width:720px){
+  .hero-inner{padding-top:calc(var(--header) + 4.3rem)}
+  .hero-copy .kicker{margin-bottom:1.35rem}
+  .hero-actions{margin-top:1.15rem}
+  .hero-intro{margin-top:1rem}
+  .page-title{font-size:clamp(2rem,10.2vw,4rem)}
+  .cover{padding-top:calc(var(--header) + 15rem);padding-bottom:3rem}
+  .cover img{height:21rem;top:calc(var(--header) + 2rem);mask-image:linear-gradient(transparent,black 10%,black 39%,transparent);opacity:1}
+  .story{padding-block:17rem 3.4rem;background:linear-gradient(transparent 17%,#0b0b0e 47%),url(/media/echipa-820.webp) 80% top/auto 24rem no-repeat}
+  .tracks{grid-template-columns:1fr}
+  .tracks article{padding:1.55rem 0 0 4.25rem;position:relative}
+  .chapter{padding-top:0}
+  .interior{padding-top:calc(var(--header) + 5.5rem)}
+  .booking .lead{margin:1rem 0 0}
+  .booking .contact-grid{gap:1.6rem}
+  .finder .button{padding-inline:.8rem}
+}
+@media(scripting:none){.choices,.finder article{display:none}.finder h2:after{content:" Alege serviciul de mai sus."}}
+.site-header .logo {
+  width: clamp(11rem, 16vw, 14rem);
+  height: auto;
+}
+@media (max-width: 64.99rem) {
+  .site-header .logo { width: 10rem; }
+}
+@media (max-width: 53.125rem) {
+  .site-header .logo { width: clamp(7rem, 38vw, 11rem); }
+}
+@media (max-width: 23rem) {
+  .site-header .logo { width: 34vw; }
+}
+.booking .page-title { font-size: clamp(2.15rem, 4.65vw, 4.9rem); }
+@media (max-width: 53.125rem) {
+  .booking .page-title { font-size: 10vw; }
+}
