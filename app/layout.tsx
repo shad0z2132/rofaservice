@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   title: "ROFA Service | Centru Tehnic Auto Multimarcă",
   description: "Diagnoză auto, revizii și reparații mecanice. Descoperă atelierul ROFA și solicită o programare pentru mașina ta.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/favicon.svg?v=2",
+    shortcut: "/favicon.svg?v=2",
   },
 };
 
