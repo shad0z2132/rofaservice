@@ -1,6 +1,6 @@
-import { env } from "cloudflare:workers";
+import { prepare, authorized } from "../../../lib/database";
 import { z } from "zod";
-import { authorized, getWorkshop } from "../../../lib/workshop";
+import { getWorkshop } from "../../../lib/workshop";
 import { normalizePhone, bucharestDate } from "../../../lib/atelier";
 
 export const dynamic = "force-dynamic";
@@ -37,9 +37,9 @@ export async function GET(request: Request) {
   const page = Math.max(0, Math.min(100000, Math.floor(Number(url.searchParams.get("page")) || 0)));
   const [settings, records, stats] = await Promise.all([
     getWorkshop(),
-    env.DB.prepare("SELECT rowid AS seq, * FROM appointment_requests ORDER BY rowid DESC LIMIT 50 OFFSET ?")
+    prepare("SELECT rowid AS seq, * FROM appointment_requests ORDER BY rowid DESC LIMIT 50 OFFSET ?")
       .bind(page*50).all(),
-    env.DB.prepare("SELECT count(*) AS total, max(rowid) AS latest, count(*) FILTER (WHERE status='noua') AS unread FROM appointment_requests").first()
+    prepare("SELECT count(*) AS total, max(rowid) AS latest, count(*) FILTER (WHERE status='noua') AS unread FROM appointment_requests").first()
   ]);
   return reply({...settings,...stats,rows:records.results});
 }
@@ -57,8 +57,8 @@ export async function PATCH(request: Request) {
   if (data.kind === "profile") {
     const content = JSON.stringify(data.profile);
     result = data.revision === 0
-      ? await env.DB.prepare("INSERT OR IGNORE INTO workshop_profile (id, content, revision) VALUES (1, ?, 1)").bind(content).run()
-      : await env.DB.prepare("UPDATE workshop_profile SET content=?, revision=revision+1 WHERE id=1 AND revision=?").bind(content,data.revision).run();
+      ? await prepare("INSERT OR IGNORE INTO workshop_profile (id, content, revision) VALUES (1, ?, 1)").bind(content).run()
+      : await prepare("UPDATE workshop_profile SET content=?, revision=revision+1 WHERE id=1 AND revision=?").bind(content,data.revision).run();
   } else {
     const needsDate = data.status === "confirmata" || data.status === "reprogramata";
     const slot = needsDate || data.status === "finalizata" ? data.scheduled : "";
@@ -67,10 +67,12 @@ export async function PATCH(request: Request) {
         (slot && (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,16) !== slot))) {
       return reply({error:"Alege o dată și o oră valide pentru programare."},400);
     }
-    result = await env.DB.prepare(
+    result = await prepare(
       "UPDATE appointment_requests SET status=?, scheduled=?, revision=revision+1 WHERE id=? AND revision=?"
     ).bind(data.status,slot,data.id,data.revision).run();
   }
   if (!result.meta.changes) return reply({error:"Datele s-au schimbat. Reîncarcă pagina înainte de a salva."},409);
   return reply({saved:true});
 }
+
+

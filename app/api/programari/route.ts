@@ -1,4 +1,4 @@
-import { env } from "cloudflare:workers";
+import { prepare } from "../../../lib/database";
 import { bucharestDate, normalizePhone, serviceOptions } from "../../../lib/atelier";
 
 export const dynamic = "force-dynamic";
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
   if (vehicle.length > 100 || notes.length > 800) return answer(422, "Scurtează marca, modelul sau descrierea.");
 
   try {
-    const row = await env.DB.prepare(
+    const row = await prepare(
       `INSERT INTO appointment_requests (id, service, phone, vehicle, preferred_date, notes,
           customer, model, model_year, engine, preferred_time)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -83,3 +83,4 @@ export async function POST(request: Request) {
     return answer(503, "Nu am putut înregistra solicitarea. Încearcă din nou peste câteva minute.");
   }
 }
+
